@@ -1,0 +1,19 @@
+[38;2;204;203;255m              `_mNNNmy_`[0m
+[38;2;204;203;255m            `ymNMMMMMMNmdy[0m
+[38;2;204;203;255m           _mMMMMMMMMMMMMNmh_[0m
+[38;2;204;203;255m         `dNMMMMMMMMMMMMMMMNmd_[0m
+[38;2;204;203;255m        `dNMMMMMMMMMMMMMMMMMMNmd_[0m
+[38;2;204;203;255m        dNMMMMMMMMMMMMMNNNMMMMMNmh[0m
+[38;2;204;203;255m       dNMMMMMMMMMMMNddhhhddmmNNNmh_[0m
+[38;2;204;203;255m      yNMMMMMMMMMMMmd        `dmNNdd[0m
+[38;2;204;203;255m     _mMMMMMMMMMMMNd          `mNmdd[0m
+[38;2;204;203;255m    `mMMMMMMMMMMMMMmh      `_dmNNdd[0m
+[38;2;204;203;255m   `mMMMMMMMMMMMMMMNd_    _dmNMNmd[0m
+[38;2;204;203;255m  `dNMMMMMMMMMMMMMMMmh   `dNMMMNmd[0m
+[38;2;204;203;255m  dNMMMMMMMMMMMMMMMMNdy  `dNMMMMNmh`[0m
+[38;2;204;203;255m _NMMMMMMMMMMMMMMMMMmh    hmNMMMMNmdy[0m
+[38;2;204;203;255m`mMMMMMMMMMMMMMMMMNmhd    `dNNMMMMNNmh_[0m
+[38;2;204;203;255mmNMMMMMMMMMMMMMMNmdd       ddNNMMMMMNmdy[0m
+[38;2;204;203;255mmNMMMMMMMMMMMNmddh          `hmNNMMMNNmd[0m
+[38;2;204;203;255m`dNMMMMMMNmmdd`               ddmNNNNmdd[0m
+[38;2;204;203;255m  ddmNmmddh                    `dhddhdh[0m
