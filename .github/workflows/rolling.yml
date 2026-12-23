@@ -1,0 +1,60 @@
+name: Rolling Main ISO
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rolling-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+
+      - name: Build ISO with mkarchiso in Arch container
+        run: |
+          mkdir -p out
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/work" \
+            archlinux:latest \
+            bash -euo pipefail -c '
+              pacman -Syu --noconfirm
+              pacman -S --noconfirm archiso squashfs-tools xorriso dosfstools mtools curl
+
+              mkdir -p /work/iso/airootfs/usr/local/bin
+              if curl -fsSL "https://github.com/Roost-os/Rook/releases/download/rolling/rook-linux-amd64" -o /work/iso/airootfs/usr/local/bin/rook; then
+                chmod 755 /work/iso/airootfs/usr/local/bin/rook
+              else
+                rm -f /work/iso/airootfs/usr/local/bin/rook
+              fi
+
+              mkarchiso -v -w /tmp/archiso-work -o /work/out /work/iso
+              cd /work/out
+              : > SHA256SUMS.txt
+              for f in *.iso; do
+                sha256sum "$f" > "${f}.sha256"
+                sha256sum "$f" >> SHA256SUMS.txt
+              done
+            '
+
+      - name: Publish rolling ISO release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rolling
+          name: Roost Rolling ISO
+          prerelease: true
+          make_latest: false
+          files: |
+            out/*.iso
+            out/*.sha256
+            out/SHA256SUMS.txt

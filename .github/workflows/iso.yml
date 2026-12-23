@@ -1,13 +1,6 @@
 name: Build Roost ISO
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "LICENSE"
-      - ".gitignore"
   pull_request:
     branches: [main]
     paths-ignore:
@@ -17,7 +10,6 @@ on:
       - ".gitignore"
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -62,19 +54,6 @@ jobs:
         with:
           name: roost-iso
           path: |
-            out/*.iso
-            out/*.sha256
-            out/SHA256SUMS.txt
-
-      - name: Publish rolling ISO release
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: rolling
-          name: Roost Rolling ISO
-          prerelease: true
-          make_latest: false
-          files: |
             out/*.iso
             out/*.sha256
             out/SHA256SUMS.txt
