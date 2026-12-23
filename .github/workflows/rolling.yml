@@ -38,6 +38,16 @@ jobs:
               cp roost.iso.sha256 SHA256SUMS.txt
             '
 
+      - name: Clean old rolling release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view rolling >/dev/null 2>&1; then
+            for asset in $(gh release view rolling --json assets --jq '.assets[].name'); do
+              gh release delete-asset rolling "$asset" -y || true
+            done
+          fi
+
       - name: Publish rolling ISO release
         uses: softprops/action-gh-release@v2
         with:
