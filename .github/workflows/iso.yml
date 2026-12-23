@@ -42,11 +42,9 @@ jobs:
 
               mkarchiso -v -w /tmp/archiso-work -o /work/out /work/iso
               cd /work/out
-              : > SHA256SUMS.txt
-              for f in *.iso; do
-                sha256sum "$f" > "${f}.sha256"
-                sha256sum "$f" >> SHA256SUMS.txt
-              done
+              mv roost-*-x86_64.iso roost.iso
+              sha256sum roost.iso > roost.iso.sha256
+              cp roost.iso.sha256 SHA256SUMS.txt
             '
 
       - name: Upload ISO artifact
@@ -54,8 +52,8 @@ jobs:
         with:
           name: roost-iso
           path: |
-            out/*.iso
-            out/*.sha256
+            out/roost.iso
+            out/roost.iso.sha256
             out/SHA256SUMS.txt
 
       - name: Attach ISO and checksums to published release
@@ -64,6 +62,6 @@ jobs:
         with:
           tag_name: ${{ github.event.release.tag_name }}
           files: |
-            out/*.iso
-            out/*.sha256
+            out/roost.iso
+            out/roost.iso.sha256
             out/SHA256SUMS.txt
