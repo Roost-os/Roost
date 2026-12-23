@@ -1,0 +1,11 @@
+NAME="Roost OS"
+PRETTY_NAME="Roost OS"
+ID=roost
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;204;203;255"
+HOME_URL="https://github.com/Roost-os/Roost"
+DOCUMENTATION_URL="https://github.com/Roost-os/Roost"
+SUPPORT_URL="https://github.com/Roost-os/Roost/issues"
+BUG_REPORT_URL="https://github.com/Roost-os/Roost/issues"
+LOGO=roost
