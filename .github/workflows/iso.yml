@@ -15,6 +15,8 @@ on:
       - "docs/**"
       - "LICENSE"
       - ".gitignore"
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.head_ref || github.ref }}
 
       - name: Build ISO with mkarchiso in Arch container
         run: |
@@ -48,8 +50,10 @@ jobs:
 
               mkarchiso -v -w /tmp/archiso-work -o /work/out /work/iso
               cd /work/out
+              : > SHA256SUMS.txt
               for f in *.iso; do
                 sha256sum "$f" > "${f}.sha256"
+                sha256sum "$f" >> SHA256SUMS.txt
               done
             '
 
@@ -57,7 +61,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: roost-iso
-          path: out/*.iso*
+          path: |
+            out/*.iso
+            out/*.sha256
+            out/SHA256SUMS.txt
 
       - name: Publish rolling ISO release
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -67,4 +74,17 @@ jobs:
           name: Roost Rolling ISO
           prerelease: true
           make_latest: false
-          files: out/*.iso*
+          files: |
+            out/*.iso
+            out/*.sha256
+            out/SHA256SUMS.txt
+
+      - name: Attach ISO and checksums to published release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: |
+            out/*.iso
+            out/*.sha256
+            out/SHA256SUMS.txt
